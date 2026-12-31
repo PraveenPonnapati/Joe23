@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JOVELYN — homemade cakes and bakery treats, made with love in Hyderabad.">
+  <title>JOVELYN | Homemade Happiness, Baked with Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="lagoon">
+  <div class="sea" aria-hidden="true"><video id="seaVideo" src="assets/background.mp4" poster="assets/poster.jpg" muted loop autoplay playsinline></video></div>
+  <header class="site-header">
+    <a class="brand" href="#shop" aria-label="JOVELYN shop front"><span class="brand-mark">J</span><span class="brand-name">JOVELYN<small>SWEETS BY THE TIDE</small></span></a>
+    <div class="header-tools">
+      <div class="themes" role="group" aria-label="Colour theme">
+        <button type="button" data-set-theme="lagoon" aria-label="Lagoon theme" aria-pressed="true"></button>
+        <button type="button" data-set-theme="coral" aria-label="Coral theme" aria-pressed="false"></button>
+        <button type="button" data-set-theme="sunshine" aria-label="Sunshine theme" aria-pressed="false"></button>
+      </div>
+      <button type="button" class="music-button" id="musicToggle" aria-label="Unmute music" title="Unmute music">🔇</button>
+      <button type="button" class="cart-button" id="cartOpen">Cart <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <div class="ticker-window"><div class="ticker-track" id="tickerTrack"></div></div>
+    <button type="button" id="tickerPause" aria-label="Pause news" aria-pressed="false">⏸</button>
+  </div>
+
+  <main id="stage">
+    <section class="screen" id="shop" aria-label="Home">
+      <div class="shop-sign">
+        <h1 tabindex="-1">Fresh bakes, fresh waves</h1>
+        <p>A home bakery in Hyderabad. Dive into any bubble.</p>
+      </div>
+      <div class="bubbles"><a class="bubble-link" href="#menu"><span class="orb"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M36 68h48l-8 36H44z" fill="#ffcf5c"/><path d="M28 70q-3-18 17-20 1-18 17-17 17 1 16 17 20 2 15 20z" fill="#ff8fa3"/><circle class="move" cx="61" cy="26" r="8" fill="#e8315b"/></svg></span><strong>Treat cove</strong><span class="hint-line">See the menu</span></a><a class="bubble-link" href="#design"><span class="orb"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="100" rx="46" ry="6" fill="#bff3ee"/><rect x="24" y="68" width="72" height="30" rx="6" fill="#c8703f"/><rect x="34" y="46" width="52" height="24" rx="6" fill="#d98a55"/><path d="M34 52q0-8 8-8h36q8 0 8 8-4 9-9 0-4 12-9 0-4 7-8 0-5 11-10 0-5 6-9 0-3 6-7 0z" fill="#fff3e6"/><path d="M24 74h72q-4 9-9 0-5 11-10 0-4 7-9 0-5 12-10 0-4 7-9 0-5 10-10 0-6 8-15 0z" fill="#ff8fa3"/><rect x="57" y="26" width="6" height="20" fill="#ffcf5c"/><ellipse class="move" cx="60" cy="18" rx="6" ry="9" fill="#ff9a2e"/></svg></span><strong>Cake lab</strong><span class="hint-line">Design your cake</span></a><a class="bubble-link" href="#story"><span class="orb"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 100C20 92 10 58 22 40q8-4 12 4 2-18 16-18 5 4 10 10 5-6 10-10 14 0 16 18 4-8 12-4 12 18-2 40Q82 92 60 100z" fill="#ffb7a1"/><path d="M60 96L30 46M60 96L48 34M60 96V38M60 96l12-62M60 96l30-50" stroke="#e8735f" stroke-width="3" fill="none"/><circle class="move" cx="60" cy="90" r="10" fill="#fff6ee"/></svg></span><strong>Our voyage</strong><span class="hint-line">Read our story</span></a><a class="bubble-link" href="#contact"><span class="orb"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(38 60 60)"><rect x="50" y="8" width="20" height="14" rx="3" fill="#c8703f"/><path d="M48 22h24v14q14 8 14 24v38q0 12-12 12H46q-12 0-12-12V60q0-16 14-24z" fill="#8fe3da" opacity=".85"/><rect class="move" x="46" y="58" width="28" height="40" rx="4" fill="#fff3d6"/><path d="M52 68h16M52 76h16M52 84h10" stroke="#a8763e" stroke-width="3"/></g></svg></span><strong>Bottle post</strong><span class="hint-line">Say hello</span></a></div>
+      <div class="mascot">
+        <p class="bubble" id="bubble" role="status">Ahoy! I'm Jo the cupcake. Poke me.</p>
+        <button type="button" id="mascot" aria-label="Poke Jo the cupcake">
+          <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M20 58h60l-10 48H30z" fill="var(--pop)"/><path d="M36 62l4 42M50 62v42M64 62l-4 42" stroke="#00000022" stroke-width="3"/><path d="M12 60q-4-20 18-22 2-22 22-20 20-2 20 20 22 2 16 22z" fill="var(--pink)"/><circle cx="52" cy="14" r="9" fill="#d81f4f"/><circle class="eye" cx="39" cy="46" r="4" fill="#2b1520"/><circle class="eye" cx="62" cy="46" r="4" fill="#2b1520"/><path d="M43 53q8 8 16 0" stroke="#2b1520" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" id="menu" aria-label="Treat cove" hidden>
+      <h1 tabindex="-1">Treat cove</h1>
+      <div class="menu-tools">
+        <div class="filter-row" role="group" aria-label="Filter menu categories">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All treats</button>
+          <button type="button" class="filter-btn" data-filter="cakes" aria-pressed="false">Cakes</button>
+          <button type="button" class="filter-btn" data-filter="cupcakes" aria-pressed="false">Cupcakes</button>
+          <button type="button" class="filter-btn" data-filter="cookies" aria-pressed="false">Cookies</button>
+          <button type="button" class="filter-btn" data-filter="brownies" aria-pressed="false">Brownies</button>
+          <button type="button" class="filter-btn" data-filter="other" aria-pressed="false">Other bakes</button>
+        </div>
+        <input type="search" id="search" placeholder="Search treats" aria-label="Search treats">
+      </div>
+      
+      <div class="shelf">
+        <button type="button" class="arrow" id="prev" aria-label="Previous treats">‹</button>
+        <div class="product-grid" id="productGrid"></div>
+        <button type="button" class="arrow" id="next" aria-label="More treats">›</button>
+      </div>
+      <p id="noResults" hidden>No treats match. Try another word or choose All treats.</p>
+      <p class="menu-note"><span id="pageInfo"></span> Prices are samples until orders open.</p>
+    </section>
+
+    <section class="screen" id="design" aria-label="Design your cake" hidden>
+      <h1 tabindex="-1">The cake lab</h1>
+      <div id="builder" class="builder">
+        <div class="cake-stage">
+          <svg id="cake" viewBox="0 0 300 300" role="img" aria-label="Preview of your cake"></svg>
+          <button type="button" id="blow">Blow out the candles</button>
+        </div>
+        <form id="cakeForm">
+          <fieldset><legend>Sponge</legend><label class="chip"><input type="radio" name="flavour" value="Chocolate" data-color="#7a4330" checked><span style="--c:#7a4330">Chocolate</span></label><label class="chip"><input type="radio" name="flavour" value="Vanilla" data-color="#f3d998"><span style="--c:#f3d998">Vanilla</span></label><label class="chip"><input type="radio" name="flavour" value="Red velvet" data-color="#a92c43"><span style="--c:#a92c43">Red velvet</span></label><label class="chip"><input type="radio" name="flavour" value="Butterscotch" data-color="#d99a45"><span style="--c:#d99a45">Butterscotch</span></label></fieldset>
+          <fieldset><legend>Frosting</legend><label class="chip"><input type="radio" name="frosting" value="Cream" data-color="#fff4e6"><span style="--c:#fff4e6">Cream</span></label><label class="chip"><input type="radio" name="frosting" value="Strawberry" data-color="#ffa9c0" checked><span style="--c:#ffa9c0">Strawberry</span></label><label class="chip"><input type="radio" name="frosting" value="Pistachio" data-color="#c5da8f"><span style="--c:#c5da8f">Pistachio</span></label><label class="chip"><input type="radio" name="frosting" value="Blueberry" data-color="#a9b8f0"><span style="--c:#a9b8f0">Blueberry</span></label></fieldset>
+          <fieldset><legend>Layers</legend><label class="chip"><input type="radio" name="tiers" value="1" data-color="#fff4e6"><span style="--c:#fff4e6">1</span></label><label class="chip"><input type="radio" name="tiers" value="2" data-color="#fff4e6" checked><span style="--c:#fff4e6">2</span></label><label class="chip"><input type="radio" name="tiers" value="3" data-color="#fff4e6"><span style="--c:#fff4e6">3</span></label></fieldset>
+          <fieldset><legend>On top</legend><label class="chip"><input type="checkbox" name="top" value="Candles" checked><span>Candles</span></label><label class="chip"><input type="checkbox" name="top" value="Cherries"><span>Cherries</span></label><label class="chip"><input type="checkbox" name="top" value="Sprinkles"><span>Sprinkles</span></label></fieldset>
+          <label>Message on the cake<input name="message" maxlength="24" placeholder="Happy birthday!"></label>
+          <div class="actions"><button type="button" class="button" id="surprise">Surprise me</button><button type="submit" class="button button-dark">I want this cake</button></div>
+          <button type="button" class="link" id="skip">Ordering something else? Use the plain form</button>
+        </form>
+      </div>
+      <div id="orderStep" hidden>
+        <button type="button" class="link" id="back">‹ Back to the cake builder</button>
+        <form class="form-card custom-form" id="customForm">
+      <h2>Tell us about your order</h2>
+      <div class="fields">
+        <label>Your name<input name="Name" required autocomplete="name"></label>
+        <label>Mobile number<input name="Mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" title="10-digit Indian mobile number" autocomplete="tel-national"></label>
+        <label>Product type<select name="Product" required><option value="">Choose one</option><option>Cake</option><option>Cupcakes</option><option>Cookies</option><option>Brownies</option><option>Something else</option></select></label>
+        <label>Occasion<input name="Occasion" required placeholder="Birthday, anniversary..."></label>
+        <label>Size or quantity<input name="Size" required placeholder="1 kg, 24 cupcakes..."></label>
+        <label>Preferred date<input name="Date" type="date" required></label>
+        <label class="wide">Design and flavour<textarea name="Design" rows="3" required></textarea></label>
+        <label class="wide">Additional instructions (optional)<textarea name="Notes" rows="2"></textarea></label>
+        <label class="wide">Reference image (optional, up to 5 MB)<input id="refImage" type="file" accept="image/*"></label>
+        <img id="refPreview" alt="Your reference image" hidden>
+      </div>
+      <button class="button button-dark" type="submit">Send custom enquiry</button>
+      <div class="result" role="status"></div>
+    </form>
+
+    
+      </div>
+    </section>
+
+    <section class="screen" id="story" aria-label="Our story" hidden>
+      <h1 tabindex="-1">Our voyage so far</h1>
+      <div class="book">
+        <div class="page-art" id="pageArt" aria-hidden="true"></div>
+        <article id="pageText" aria-live="polite"></article>
+      </div>
+      <div class="actions"><button type="button" class="button" id="pagePrev">Turn back</button><button type="button" class="button button-dark" id="pageNext">Turn the page</button></div>
+    </section>
+
+    <section class="screen" id="deliver" aria-label="Delivery details" hidden>
+      <h1 tabindex="-1">Where should we deliver?</h1>
+      <form class="delivery-form" id="deliveryForm">
+        <div class="fields">
+          <label>Your name<input name="Name" required autocomplete="name"></label>
+          <label>Mobile number<input name="Mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" title="10-digit Indian mobile number" autocomplete="tel-national"></label>
+          <label class="wide">Delivery address<textarea name="Address" rows="2" required autocomplete="street-address"></textarea></label>
+          <label>Landmark (optional)<input name="Landmark"></label>
+          <label>PIN code<input name="PIN" required inputmode="numeric" pattern="5[0-9]{5}" maxlength="6" title="6-digit PIN code starting with 5"></label>
+          <label>Delivery date<input name="Date" type="date" required></label>
+          <label>Time slot<select name="Slot" required></select></label>
+          <label class="wide">Delivery instructions (optional)<input name="Instructions"></label>
+        </div>
+        <div class="actions"><button class="button button-dark" type="submit">Save delivery details</button></div>
+        <p class="hint">Saved on this device for this visit and filled in at checkout. Nothing is sent until you place an order.</p>
+        <div class="result" role="status"></div>
+      </form>
+    </section>
+
+    <section class="screen" id="contact" aria-label="Say hello" hidden>
+      <h1 tabindex="-1">Message in a bottle</h1>
+      <div class="postcard">
+        <div>
+          <div class="stamp" aria-hidden="true">🐚<small>HYD</small></div>
+          <p>Questions about the menu or planning a special order? Write to us.</p>
+          <dl class="contacts"><dt>Email</dt><dd id="emailText">Coming soon</dd><dt>Phone</dt><dd id="phoneText">Coming soon</dd><dt>Service area</dt><dd>Hyderabad, Telangana</dd></dl>
+          <div id="socialLinks" class="social"></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+        <h3>Send an enquiry</h3>
+        <label for="customerName">Your name</label>
+        <input id="customerName" name="name" type="text" placeholder="Name" required>
+        <label for="customerEmail">Email or phone number</label>
+        <input id="customerEmail" name="contact" type="text" placeholder="How can we reach you?" required>
+        <label for="customerMessage">What would you like to know?</label>
+        <textarea id="customerMessage" name="message" rows="4" placeholder="Tell us about your order or enquiry..." required></textarea>
+        <button class="button button-dark" type="submit">Send enquiry <span>→</span></button>
+        <div class="result" role="status"></div>
+      </form>
+    
+      </div>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Sections">
+    <a href="#shop">🏝️<span>Home</span></a><a href="#menu">🧁<span>Menu</span></a><a href="#design">🎂<span>Cake lab</span></a><a href="#story">🐚<span>Voyage</span></a><a href="#contact">🍾<span>Contact</span></a>
+  </nav>
+
+  <a id="whatsapp" class="whatsapp" target="_blank" rel="noopener" hidden>WhatsApp us</a>
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog id="productDialog" aria-labelledby="pName">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <div class="detail">
+      <img id="pImage" alt="">
+      <form id="pForm">
+        <h2 id="pName"></h2>
+        <p id="pDesc"></p>
+        <label>Size<select id="pSize"></select></label>
+        <label id="pMessageWrap">Message on the cake (optional)<input id="pMessage" maxlength="40"></label>
+        <label>Quantity<input id="pQty" type="number" min="1" max="20" step="1" value="1" required></label>
+        <p class="price" id="pPrice"></p>
+        <button class="button button-dark" id="pAdd" type="submit">Add to cart</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="cartDialog" class="drawer" aria-labelledby="cartTitle">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <h2 id="cartTitle">Your cart</h2>
+    <div id="cartItems"></div>
+    <div id="cartFooter">
+      <fieldset><legend>How would you like it?</legend>
+        <label class="radio"><input type="radio" name="method" value="Pickup" checked> Pickup</label>
+        <label class="radio"><input type="radio" name="method" value="Delivery"> Delivery</label>
+      </fieldset>
+      <dl class="totals"><dt>Subtotal</dt><dd id="subtotal"></dd><dt>Delivery charge</dt><dd id="delivery"></dd><dt class="grand">Total</dt><dd class="grand" id="total"></dd></dl>
+      <button type="button" class="button button-dark" id="toCheckout">Go to checkout</button>
+    </div>
+  </dialog>
+
+  <dialog id="checkoutDialog" aria-labelledby="coTitle">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <form id="checkoutForm">
+      <h2 id="coTitle">Checkout</h2>
+      <ul id="summary"></ul>
+      <div class="fields">
+        <label>Your name<input name="Name" required autocomplete="name"></label>
+        <label>Mobile number<input name="Mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" title="10-digit Indian mobile number" autocomplete="tel-national"></label>
+        <label class="wide">Email (optional)<input name="Email" type="email" autocomplete="email"></label>
+        <label class="wide delivery-only">Delivery address<textarea name="Address" rows="2" autocomplete="street-address"></textarea></label>
+        <label class="delivery-only">PIN code<input name="PIN" inputmode="numeric" pattern="5[0-9]{5}" maxlength="6" title="6-digit PIN code starting with 5"></label>
+        <label>Date<input name="Date" type="date" required></label>
+        <label>Time slot<select name="Time" required></select></label>
+        <label class="wide">Order notes (optional)<textarea name="Notes" rows="2"></textarea></label>
+      </div>
+      <button class="button button-dark" type="submit">Send order request</button>
+      <p class="hint">No payment is taken now. The bakery confirms price and availability first.</p>
+      <div class="result" role="status"></div>
+    </form>
+  </dialog>
+
+  <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fx.js"></script>
+</body>
+</html>
